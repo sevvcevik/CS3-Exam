@@ -38,6 +38,9 @@ ReallyLongInt::ReallyLongInt(long long num)
    {
       numDigits = log10(num) + 1;
    }
+
+   // Bug#4
+   /*
    for(unsigned i = 0; i < numDigits; i++)
    {
       unsigned* d = new unsigned[numDigits - i];
@@ -45,7 +48,15 @@ ReallyLongInt::ReallyLongInt(long long num)
       num /= 10;
       digits = d;
    }
-   
+   */
+
+   unsigned *d = new unsigned[numDigits]; // Creating one array before the loop
+   for(unsigned i = 0; i < numDigits; i++)
+   {
+      d[numDigits - i - 1] = num % 10; // FIlling it inside the loop
+      num /= 10;
+   }
+    digits = d; // Pointing digits at it after the loop
 }
 
 ReallyLongInt::ReallyLongInt(const string& numString)
