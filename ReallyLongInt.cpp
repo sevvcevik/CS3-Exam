@@ -381,7 +381,8 @@ ReallyLongInt ReallyLongInt::add(const ReallyLongInt& other) const
 
 ReallyLongInt operator+(const ReallyLongInt& x, const ReallyLongInt& y)
 {
-   return x.mult(y);
+   // return x.mult(y); Bug#5
+   return x.add(y);
 }
 
 ReallyLongInt& ReallyLongInt::operator+=(const ReallyLongInt& other)

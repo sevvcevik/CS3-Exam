@@ -48,15 +48,18 @@ int main(int argc, char** argv)
    // compute the keys based on large prime numbers p and q
    ReallyLongInt product = p*q;
    ReallyLongInt phi = (p - 1)*(q - 1);
+   //cout << "product = " << product << " phi = " << phi << endl; // for debugging
+    
 
    ReallyLongInt e(0);
    ReallyLongInt x;
    ReallyLongInt y;
    for(ReallyLongInt i = 2; i < phi && e == 0; i++)
    {
+      //cout << "trying e = " << i << endl; // for debugging
       if(extendedEuclid(i, phi, &x, &y) == 1)
       {
-	 e = i;
+	      e = i; // fixed indentation
       }
    }
 
