@@ -17,17 +17,18 @@ bool isPrime(const X& x)
    }
    else
    {
-      if(x % 2 == 0)
-      {
-      for(X i = 5; i * i <= x; i+=2)
-      {
-	 if(x%i == 0)
-	 {
-	    return false;
-	 }
-      }
+      // if(x % 2 == 0) Bug#7
+      if(x % 2 != 0)
+      { // fixed indentation
+         for(X i = 5; i * i <= x; i+=2)
+         {
+	         if(x%i == 0)
+	         {
+	            return false;
+	         }
+         }
       return true;
-   }
+      }
    }
    return false;
 }
