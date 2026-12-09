@@ -20,7 +20,8 @@ bool isPrime(const X& x)
       // if(x % 2 == 0) Bug#7
       if(x % 2 != 0)
       { // fixed indentation
-         for(X i = 5; i * i <= x; i+=2)
+         // for(X i = 5; i * i <= x; i+=2) Bug#8
+         for(X i = 3; i * i <= x; i+=2)
          {
 	         if(x%i == 0)
 	         {
