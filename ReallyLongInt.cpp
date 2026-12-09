@@ -28,7 +28,7 @@ ReallyLongInt::ReallyLongInt(long long num)
       num = -num;
    }
 
-   unsigned numDigits;
+   // unsigned numDigits; Bug#3
 
    if(num == 0)
    {
